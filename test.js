@@ -24,13 +24,24 @@ test("perfFn returns the result of the function", async (t) => {
 });
 
 test("perfFn propagates errors from async functions", async (t) => {
-  await t.throwsAsync(
-    () =>
-      perfFn(() => {
-        throw new Error("test error");
-      }),
-    { message: "test error" }
+  const failure = new Error("test error");
+  const rejected = await t.throwsAsync(() =>
+    perfFn(async () => {
+      await Promise.resolve();
+      throw failure;
+    })
   );
+  t.is(rejected, failure);
+});
+
+test("perfFn rejects with a synchronous callback error unchanged", async (t) => {
+  const failure = new Error("sync callback error");
+  const rejected = await t.throwsAsync(() =>
+    perfFn(() => {
+      throw failure;
+    })
+  );
+  t.is(rejected, failure);
 });
 
 test("perfFn works with sync functions too", async (t) => {
@@ -65,13 +76,13 @@ test("perfFnSync returns duration as a positive number", (t) => {
 });
 
 test("perfFnSync propagates errors", (t) => {
-  t.throws(
-    () =>
-      perfFnSync(() => {
-        throw new Error("sync error");
-      }),
-    { message: "sync error" }
+  const failure = new Error("sync error");
+  const thrown = t.throws(() =>
+    perfFnSync(() => {
+      throw failure;
+    })
   );
+  t.is(thrown, failure);
 });
 
 test("perfFn is the default export", (t) => {
