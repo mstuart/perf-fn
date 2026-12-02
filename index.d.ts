@@ -34,6 +34,9 @@ export default function perfFn<T>(
 /**
 Measure the execution time of a synchronous function using the Performance API.
 
+If the function returns a promise, the promise is returned unchanged; use
+perfFn to measure the time until it settles.
+
 @param function_ - The sync function to measure.
 @returns The result and duration in milliseconds.
 

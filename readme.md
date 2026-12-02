@@ -56,6 +56,10 @@ The async or sync function to measure.
 Measures a synchronous function and returns `{duration, result}`. If the
 function throws, the error is propagated unchanged.
 
+If the callback returns a promise, `perfFnSync` measures only the synchronous
+call and returns that promise unchanged. Use `perfFn` to measure the time
+until the promise settles.
+
 Returns `{result, duration}` where `duration` is in milliseconds.
 
 #### function\_

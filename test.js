@@ -69,6 +69,18 @@ test("perfFnSync returns the result", (t) => {
   t.is(result, "hello");
 });
 
+test("perfFnSync returns a pending promise without awaiting it", async (t) => {
+  let resolve;
+  const promise = new Promise((resolvePromise) => {
+    resolve = resolvePromise;
+  });
+  const measurement = perfFnSync(() => promise);
+  t.is(measurement.result, promise);
+  t.true(measurement.duration >= 0);
+  resolve(42);
+  t.is(await measurement.result, 42);
+});
+
 test("perfFnSync returns duration as a positive number", (t) => {
   const { duration } = perfFnSync(() => null);
   t.is(typeof duration, "number");
