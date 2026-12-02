@@ -10,6 +10,7 @@ const syncResult = perfFnSync(() => "hello");
 expectType<PerfResult<string>>(syncResult);
 expectType<string>(syncResult.result);
 expectType<number>(syncResult.duration);
+expectType<PerfResult<Promise<number>>>(perfFnSync(() => Promise.resolve(42)));
 
 expectError(perfFn());
 expectError(perfFnSync());
