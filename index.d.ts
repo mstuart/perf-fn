@@ -10,9 +10,9 @@ export interface PerfResult<T> {
 }
 
 /**
-Measure the execution time of an async function using the Performance API.
+Measure the execution time of a synchronous or async function using the Performance API.
 
-@param function_ - The async function to measure.
+@param function_ - The function to measure.
 @returns The result and duration in milliseconds.
 
 @example
@@ -27,6 +27,11 @@ const {result, duration} = await perfFn(async () => {
 console.log(`Took ${duration}ms`);
 ```
 */
+// biome-ignore lint/style/useUnifiedTypeSignatures: Separate inference preserves heterogeneous callback return unions and explicit result type arguments.
+export default function perfFn<T>(
+  function_: () => T
+): Promise<PerfResult<Awaited<T>>>;
+
 export default function perfFn<T>(
   function_: () => T | Promise<T>
 ): Promise<PerfResult<Awaited<T>>>;
