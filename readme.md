@@ -47,14 +47,22 @@ Returns a `Promise<{result, duration}>` where `duration` is in milliseconds.
 
 #### function\_
 
-Type: `() => T | Promise<T>`
+Type: `() => T`
 
-The async or sync function to measure.
+The async or sync function to measure. The result is typed as `Awaited<T>`,
+including when the callback can return different synchronous and asynchronous
+value types. You can also explicitly specify the resolved type for synchronous
+values, promises, or other `PromiseLike` results, for example
+`perfFn<number>(() => Promise.resolve(42))`.
 
 ### perfFnSync(function\_)
 
 Measures a synchronous function and returns `{duration, result}`. If the
 function throws, the error is propagated unchanged.
+
+If the callback returns a promise, `perfFnSync` measures only the synchronous
+call and returns that promise unchanged. Use `perfFn` to measure the time
+until the promise settles.
 
 Returns `{result, duration}` where `duration` is in milliseconds.
 

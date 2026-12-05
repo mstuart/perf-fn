@@ -50,6 +50,19 @@ test("perfFn works with sync functions too", async (t) => {
   t.true(duration >= 0);
 });
 
+test("perfFn awaits a non-Promise thenable result", async (t) => {
+  const thenable = {
+    // biome-ignore lint/suspicious/noThenProperty: The test intentionally supplies a thenable.
+    then(resolve) {
+      resolve(42);
+    },
+  };
+
+  const { result, duration } = await perfFn(() => thenable);
+  t.is(result, 42);
+  t.true(duration >= 0);
+});
+
 test("perfFnSync measures sync function", (t) => {
   const { result, duration } = perfFnSync(() => {
     let sum = 0;
@@ -67,6 +80,18 @@ test("perfFnSync measures sync function", (t) => {
 test("perfFnSync returns the result", (t) => {
   const { result } = perfFnSync(() => "hello");
   t.is(result, "hello");
+});
+
+test("perfFnSync returns a pending promise without awaiting it", async (t) => {
+  let resolve;
+  const promise = new Promise((resolvePromise) => {
+    resolve = resolvePromise;
+  });
+  const measurement = perfFnSync(() => promise);
+  t.is(measurement.result, promise);
+  t.true(measurement.duration >= 0);
+  resolve(42);
+  t.is(await measurement.result, 42);
 });
 
 test("perfFnSync returns duration as a positive number", (t) => {
