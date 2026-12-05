@@ -1,5 +1,6 @@
 import { expectError, expectType } from "tsd";
-import perfFn, { type PerfResult, perfFnSync } from "./index.js";
+import type { PerfResult } from "./index.js";
+import perfFn, { perfFnSync } from "./index.js";
 
 const asyncResult = await perfFn(async () => 42);
 expectType<PerfResult<number>>(asyncResult);
