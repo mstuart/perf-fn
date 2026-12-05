@@ -33,7 +33,7 @@ export default function perfFn<T>(
 ): Promise<PerfResult<Awaited<T>>>;
 
 export default function perfFn<T>(
-  function_: () => T | Promise<T>
+  function_: () => T | PromiseLike<T>
 ): Promise<PerfResult<Awaited<T>>>;
 
 /**
